@@ -3,7 +3,7 @@ import uuid
 import anthropic
 import streamlit as st
 
-from rag.config import CLAUDE_MODEL, TOP_K
+from rag.config import CLAUDE_MODEL, MAX_QUESTION_CHARS, TOP_K
 from rag.generation import RefusalError, stream_answer
 from rag.state import get_claude_client, get_vectorstore
 from rag.ui import chunks_to_records, render_retrieved_chunks, require_openai_key
@@ -33,7 +33,9 @@ for msg in messages:
             render_chunks_step(msg["chunks"], expanded=False)
         st.markdown(msg["content"])
 
-question = st.chat_input("Pergunte sobre contratos, preços, fornecedores...", submit_mode="disable")
+question = st.chat_input(
+    "Pergunte sobre contratos, preços, fornecedores...", max_chars=MAX_QUESTION_CHARS, submit_mode="disable"
+)
 if question:
     messages.append({"id": uuid.uuid4().hex, "role": "user", "content": question})
     with st.chat_message("user"):

@@ -1,11 +1,13 @@
-streamlit>=1.68
-langchain>=1.0
-langchain-core
-langchain-text-splitters
-langchain-openai
-langchain-chroma
-chromadb
-pypdf
-anthropic>=1.68
-python-dotenv
-pandas
+# Dependências diretas com versão fixa (testadas em Python 3.11).
+# Lista completa e travada, incluindo dependências transitivas: requirements.lock.txt
+streamlit==1.68.0
+langchain==1.7.0
+langchain-core==1.9.5
+langchain-text-splitters==1.2.0
+langchain-openai==1.8.11
+langchain-chroma==1.2.0
+chromadb==1.5.9
+pypdf==7.4.2
+anthropic==2.23.0
+python-dotenv==1.2.4
+pandas==3.1.2

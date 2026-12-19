@@ -1,6 +1,6 @@
 import streamlit as st
 
-from rag.config import TOP_K
+from rag.config import MAX_QUESTION_CHARS, TOP_K
 from rag.state import get_vectorstore
 from rag.ui import chunks_to_records, render_retrieved_chunks, require_openai_key
 from rag.vectorstore import search
@@ -10,7 +10,7 @@ st.caption(f"Digite uma pergunta para ver os {TOP_K} chunks mais similares no Ch
 if not require_openai_key():
     st.stop()
 
-question = st.chat_input("Pergunte algo sobre os documentos da Xperiun")
+question = st.chat_input("Pergunte algo sobre os documentos da Xperiun", max_chars=MAX_QUESTION_CHARS)
 if question:
     st.session_state.retrieval_last = {
         "question": question,

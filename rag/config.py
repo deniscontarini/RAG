@@ -28,6 +28,9 @@ OPENAI_EMBEDDING_MODEL = os.getenv("OPENAI_EMBEDDING_MODEL", "text-embedding-3-s
 TOP_K = _int_env("TOP_K", 3)
 CHROMA_COLLECTION = os.getenv("CHROMA_COLLECTION", "xperiun_docs")
 
+# Segurança - limite de caracteres por pergunta (evita abuso de custo nas APIs)
+MAX_QUESTION_CHARS = _int_env("MAX_QUESTION_CHARS", 1000)
+
 # Onda 5 - Generation (SPEC: Claude Opus 5.5)
 CLAUDE_MODEL = os.getenv("CLAUDE_MODEL", "claude-opus-5-5")
 CLAUDE_MAX_TOKENS = _int_env("CLAUDE_MAX_TOKENS", 16000)

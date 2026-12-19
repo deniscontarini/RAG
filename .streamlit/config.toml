@@ -1,0 +1,10 @@
+[server]
+# Só aceita conexões deste computador: sem isso o app fica acessível na rede
+# (e qualquer pessoa poderia usar as chaves de API pelo chat).
+address = "127.0.0.1"
+port = 8501
+enableXsrfProtection = true
+
+[browser]
+serverAddress = "localhost"
+gatherUsageStats = false
