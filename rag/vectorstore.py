@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import uuid
 
+from chromadb.config import Settings
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
 from langchain_openai import OpenAIEmbeddings
@@ -19,6 +20,8 @@ def build_vectorstore(chunks: list[Document]) -> Chroma:
         collection_name=f"{CHROMA_COLLECTION}_{uuid.uuid4().hex[:8]}",
         embedding_function=embeddings,
         collection_metadata={"hnsw:space": "cosine"},
+        # Cliente embutido (sem servidor HTTP) e sem telemetria enviada para fora.
+        client_settings=Settings(anonymized_telemetry=False, is_persistent=False),
     )
     store.add_documents(chunks, ids=[str(c.metadata["chunk_id"]) for c in chunks])
     return store

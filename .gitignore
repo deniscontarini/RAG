@@ -1,5 +1,12 @@
 .venv/
 __pycache__/
 *.pyc
+*.log
+
+# Segredos: nunca versionar
 .env
+.env.*
+!.env.example
 .streamlit/secrets.toml
+*.pem
+*.key
